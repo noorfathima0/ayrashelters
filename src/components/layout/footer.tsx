@@ -70,7 +70,7 @@ export function Footer() {
     <footer className="overflow-hidden bg-primary text-white">
       <Container>
         {/* Top CTA */}
-        <div className="grid gap-10 border-b border-white/15 py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:py-28">
+        <div className="grid gap-5 border-b border-white/15 py-8 lg:grid-cols-[1fr_auto] lg:items-end lg:py-12">
           <div>
             <p className="text-eyebrow mb-6 text-accent">
               Your vision. Our expertise.
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         {/* Main footer */}
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-7 py-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:py-10">
           {/* Brand */}
           <div>
             <Logo dark />
@@ -205,7 +205,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-5 py-7 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2 py-4 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} Ayra Shelters. All rights reserved.
           </p>

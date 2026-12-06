@@ -9,7 +9,7 @@ import { LetsBuildTogether } from "@/components/sections/home/lets-build-togethe
 
 export default function Home() {
   return (
-    <main>
+    <main className="homepage">
       {/* 01 — Hero */}
       <Hero />
 
