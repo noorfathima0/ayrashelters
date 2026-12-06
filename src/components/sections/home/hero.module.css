@@ -1,0 +1,153 @@
+.imageReveal {
+  --window-half-size: clamp(4.5rem, 14vmin, 10rem);
+}
+
+.shade {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(0 0 0 / 68%),
+      transparent 34%,
+      rgb(0 0 0 / 18%) 58%,
+      rgb(0 0 0 / 86%)
+    ),
+    linear-gradient(90deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 28%));
+}
+
+/* The headline moves as one piece. This keeps the existing span class valid. */
+.lastLine {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(body):has(:global(#hero-heading)) {
+    --ayra-image-in: 250ms;
+    --ayra-image-hold: 300ms;
+    --ayra-image-open: 900ms;
+    --ayra-open-start: calc(var(--ayra-image-in) + var(--ayra-image-hold));
+    --ayra-open-end: calc(var(--ayra-open-start) + var(--ayra-image-open));
+  }
+
+  .imageReveal {
+    animation:
+      imageFadeIn var(--ayra-image-in) ease-out both,
+      imageOpen var(--ayra-image-open) var(--ayra-open-start)
+        cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+
+  :global(#hero-heading) {
+    animation: riseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(body):has(:global(#hero-heading)) > :global(header) {
+    animation: navbarIn 400ms var(--ayra-open-end) ease-out both;
+  }
+
+  p.details {
+    animation: riseIn 420ms calc(var(--ayra-open-end) + 90ms) ease-out both;
+  }
+
+  div.details {
+    animation: fadeIn 420ms calc(var(--ayra-open-end) + 160ms) ease-out both;
+  }
+
+  div.details > div:first-child {
+    animation: riseIn 420ms calc(var(--ayra-open-end) + 160ms) ease-out both;
+  }
+
+  div.details > div:last-child {
+    animation: riseIn 420ms calc(var(--ayra-open-end) + 250ms) ease-out both;
+  }
+
+  /* Reveal focused controls immediately if someone tabs during the intro. */
+  :global(body):has(:global(#hero-heading)) > :global(header:focus-within),
+  div.details:focus-within,
+  div.details:focus-within > div {
+    animation: none;
+  }
+}
+
+@keyframes imageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes imageOpen {
+  from {
+    clip-path: inset(
+      calc(50% - var(--window-half-size))
+      calc(50% - var(--window-half-size))
+    );
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navbarIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.headline {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headlineFirst {
+    animation: ayraTitleUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .headlineLast {
+    animation: ayraTitleAcross 580ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes ayraTitleUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.36em);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ayraTitleAcross {
+  from {
+    opacity: 0;
+    transform: translateX(0.48em);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

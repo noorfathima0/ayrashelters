@@ -10,12 +10,12 @@ export function AyraInNumbers() {
   return (
     <Section
       id="ayra-intro"
-      className="bg-background"
+      className="bg-background py-12 md:py-16"
     >
       <Container>
 
         {/* Section label */}
-        <div className="mb-10 flex items-center justify-between border-b border-border pb-5">
+        <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-3">
             <span className="size-2 bg-accent-dark" />
 
@@ -30,10 +30,10 @@ export function AyraInNumbers() {
         </div>
 
         {/* Editorial introduction */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
 
           <div className="lg:col-span-7">
-            <h2 className="font-heading text-[clamp(2.25rem,4.5vw,4.5rem)] font-semibold leading-[1.12] tracking-[-0.045em]">
+            <h2 className="font-heading text-[clamp(1.875rem,3.5vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.045em]">
               More than buildings.
               <span className="block text-accent-dark">
                 We create possibilities.
@@ -65,7 +65,7 @@ export function AyraInNumbers() {
         </div>
 
         {/* Statistics */}
-        <div className="mt-14 grid border-y border-border md:mt-20 md:grid-cols-3 md:divide-x md:divide-border">
+        <div className="mt-8 grid border-y border-border md:mt-10 md:grid-cols-3 md:divide-x md:divide-border">
 
           {companyStats.map((stat, index) => (
             <article
@@ -95,7 +95,7 @@ export function AyraInNumbers() {
               </p>
 
               {/* Label */}
-              <h3 className="mt-5 text-base font-semibold tracking-normal md:text-lg">
+              <h3 className="mt-3 text-base font-semibold tracking-normal md:text-lg">
                 {stat.label}
               </h3>
 

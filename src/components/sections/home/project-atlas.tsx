@@ -50,7 +50,7 @@ export function ProjectAtlas() {
 
         {/* Section label */}
 
-        <div className="mb-10 flex items-center justify-between border-b border-white/15 pb-5">
+        <div className="mb-6 flex items-center justify-between border-b border-white/15 pb-3">
 
           <div className="flex items-center gap-3">
             <span className="size-2 bg-brand-gold" />
@@ -68,7 +68,7 @@ export function ProjectAtlas() {
 
         {/* Introduction */}
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
 
           <h2 className="heading-section">
             Spaces that
@@ -87,7 +87,7 @@ export function ProjectAtlas() {
 
         {/* Filter navigation */}
 
-        <div className="mt-10 flex flex-wrap items-center gap-2 border-b border-white/15 pb-6 md:mt-14">
+        <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-white/15 pb-4 md:mt-8">
 
           {filters.map((filter) => (
             <button
@@ -165,7 +165,7 @@ export function ProjectAtlas() {
 
           </div>
         ) : (
-          <div className="border border-white/15 py-20 text-center">
+          <div className="border border-white/15 py-12 text-center">
 
             <p className="text-sm text-white/60">
               No featured projects in this category yet.
@@ -184,7 +184,7 @@ export function ProjectAtlas() {
 
         {/* Bottom CTA */}
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-5">
 
           <p className="max-w-sm text-sm text-white/60">
             Discover more of our work, from initial

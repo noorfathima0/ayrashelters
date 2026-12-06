@@ -29,7 +29,7 @@ export function OurFootprint() {
 
         {/* Section label */}
 
-        <div className="mb-10 flex items-center justify-between gap-3 border-b border-border pb-5">
+        <div className="mb-6 flex items-center justify-between gap-3 border-b border-border pb-3">
 
           <div className="flex items-center gap-3">
             <span className="size-2 bg-accent-dark" />
@@ -66,7 +66,7 @@ export function OurFootprint() {
 
         {/* Main layout */}
 
-        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:gap-14">
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:gap-9">
 
           {/* Map container */}
 
@@ -253,7 +253,7 @@ export function OurFootprint() {
 
             <div
               aria-live="polite"
-              className="pt-8"
+              className="pt-5"
             >
 
               <p className="text-eyebrow text-accent-dark">
@@ -313,7 +313,7 @@ export function OurFootprint() {
 
         {/* Closing statement */}
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-8">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-5">
 
           <p className="font-heading text-xl font-medium tracking-tight md:text-2xl">
             Local understanding.

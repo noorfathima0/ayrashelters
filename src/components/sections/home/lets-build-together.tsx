@@ -32,7 +32,7 @@ export function LetsBuildTogether() {
       <Container>
         {/* Section label */}
 
-        <div className="mb-12 flex items-center justify-between gap-3 border-b border-white/15 pb-5">
+        <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/15 pb-3">
           <div className="flex items-center gap-3">
             <span className="size-2 bg-brand-gold" />
 
@@ -48,7 +48,7 @@ export function LetsBuildTogether() {
 
         {/* Main layout */}
 
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
 
           {/* Left editorial content */}
 
@@ -60,7 +60,7 @@ export function LetsBuildTogether() {
             <h2
               className="
                 mt-6 font-heading
-                text-[clamp(2.75rem,5vw,5.5rem)]
+                text-[clamp(2.25rem,4.2vw,4.5rem)]
                 font-semibold leading-[1.05]
                 tracking-[-0.055em]
               "
@@ -89,7 +89,7 @@ export function LetsBuildTogether() {
                 href="tel:+917892822219"
                 className="
                   group flex items-center gap-4
-                  border-b border-white/15 py-5
+                  border-b border-white/15 py-4
                   transition-colors hover:text-brand-gold
                 "
               >
@@ -116,7 +116,7 @@ export function LetsBuildTogether() {
                 href="mailto:info@ayrashelters.com"
                 className="
                   group flex items-center gap-4
-                  border-b border-white/15 py-5
+                  border-b border-white/15 py-4
                   transition-colors hover:text-brand-gold
                 "
               >
@@ -176,9 +176,9 @@ export function LetsBuildTogether() {
             className="
               relative rounded-card
               border border-white/15
-              bg-white/4 p-6
+              bg-white/4 p-5
               backdrop-blur-sm
-              sm:p-8 xl:p-10
+              sm:p-6 xl:p-7
             "
           >
             {/* Decorative architectural corners */}
@@ -220,7 +220,7 @@ export function LetsBuildTogether() {
 
         {/* Closing statement */}
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-7 lg:mt-20">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 lg:mt-12">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50">
             Ayra Shelters
           </p>

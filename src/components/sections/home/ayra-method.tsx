@@ -16,7 +16,7 @@ export function AyraMethod() {
 
         {/* Section label */}
 
-        <div className="mb-10 flex items-center justify-between border-b border-primary/15 pb-5">
+        <div className="mb-6 flex items-center justify-between border-b border-primary/15 pb-3">
 
           <div className="flex items-center gap-3">
             <span className="size-2 bg-accent-dark" />
@@ -53,7 +53,7 @@ export function AyraMethod() {
 
         {/* Process timeline */}
 
-        <div className="relative mt-14 lg:mt-20">
+        <div className="relative mt-8 lg:mt-12">
 
           {/* Desktop connecting line */}
 
@@ -73,7 +73,7 @@ export function AyraMethod() {
                 className="
                   group relative
                   border-l border-primary/20
-                  pb-10 pl-8
+                  pb-6 pl-8
                   last:border-transparent last:pb-0
                   lg:border-0 lg:pb-0 lg:pl-0
                   lg:pr-6 xl:pr-10
@@ -120,9 +120,9 @@ export function AyraMethod() {
                 {/* Process title */}
 
                 <h3 className="
-                  mt-5 font-heading text-2xl
+                  mt-3 font-heading text-2xl
                   font-semibold tracking-tight
-                  lg:mt-8
+                  lg:mt-5
                 ">
                   {step.title}
                 </h3>
@@ -168,10 +168,10 @@ export function AyraMethod() {
         {/* Closing statement */}
 
         <div className="
-          mt-14 grid gap-6
-          border-t border-primary/20 pt-8
+          mt-8 grid gap-6
+          border-t border-primary/20 pt-5
           md:grid-cols-2 md:items-center
-          lg:mt-20
+          lg:mt-12
         ">
 
           <p className="

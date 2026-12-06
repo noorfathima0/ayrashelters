@@ -24,7 +24,7 @@ export function WhatWeCreate() {
       <Container>
 
         {/* Section label */}
-        <div className="mb-10 flex items-center justify-between border-b border-border pb-5">
+        <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-3">
             <span className="size-2 bg-accent-dark" />
 
@@ -39,7 +39,7 @@ export function WhatWeCreate() {
         </div>
 
         {/* Section introduction */}
-        <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
+        <div className="mb-8 grid gap-4 lg:grid-cols-2 lg:items-end">
 
           <h2 className="heading-section">
             Beyond construction.
@@ -57,7 +57,7 @@ export function WhatWeCreate() {
         </div>
 
         {/* Interactive service explorer */}
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
 
           {/* Service navigation */}
           <div className="order-2 lg:order-1">
@@ -79,7 +79,7 @@ export function WhatWeCreate() {
                       aria-controls={`service-panel-${service.id}`}
                       onClick={() => setActiveIndex(index)}
                       className={cn(
-                        "group flex w-full items-center gap-4 py-5 text-left md:py-6",
+                        "group flex w-full items-center gap-4 py-3.5 text-left md:py-4",
                         "transition-colors duration-300",
                         isActive
                           ? "text-primary"
@@ -169,7 +169,7 @@ export function WhatWeCreate() {
           {/* Featured service image */}
           <div className="order-1 lg:order-2">
 
-            <div className="relative isolate aspect-4/3 overflow-hidden rounded-card bg-primary lg:sticky lg:top-28 lg:aspect-5/5">
+            <div className="relative isolate aspect-4/3 overflow-hidden rounded-card bg-primary lg:sticky lg:top-28 lg:aspect-4/3">
 
               <Image
                 key={activeService.image}
@@ -228,7 +228,7 @@ export function WhatWeCreate() {
         </div>
 
         {/* Section CTA */}
-        <div className="mt-12 flex justify-center border-t border-border pt-8">
+        <div className="mt-8 flex justify-center border-t border-border pt-5">
 
           <Link
             href="/expertise"

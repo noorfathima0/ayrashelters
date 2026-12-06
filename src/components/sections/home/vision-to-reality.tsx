@@ -20,7 +20,7 @@ export function VisionToReality() {
 
         {/* Section label */}
 
-        <div className="mb-10 flex items-center justify-between border-b border-border pb-5">
+        <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
 
           <div className="flex items-center gap-3">
             <span className="size-2 bg-accent-dark" />
@@ -38,7 +38,7 @@ export function VisionToReality() {
 
         {/* Editorial heading */}
 
-        <div className="mb-10 md:mb-14">
+        <div className="mb-6 md:mb-8">
 
           <h2 className="heading-section">
             Every vision
@@ -51,7 +51,7 @@ export function VisionToReality() {
 
         {/* Main layout */}
 
-        <div className="grid gap-8 lg:grid-cols-[1.65fr_1fr] lg:items-center lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr] lg:items-center lg:gap-10">
 
           {/* Interactive visual */}
 
@@ -121,7 +121,7 @@ export function VisionToReality() {
               ].map((item, index) => (
                 <div
                   key={item}
-                  className="flex items-center gap-4 border-b border-border py-4"
+                  className="flex items-center gap-4 border-b border-border py-3"
                 >
 
                   <span className="text-xs text-accent-dark">
@@ -142,7 +142,7 @@ export function VisionToReality() {
             <Link
               href="/contact"
               className="
-                group mt-8 inline-flex w-fit
+                group mt-5 inline-flex w-fit
                 min-h-11 items-center gap-4
                 rounded-button bg-primary
                 px-5 py-3 text-sm font-semibold
