@@ -45,6 +45,10 @@
   padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
+.our-method-page > section.section-spacing {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
 /* ========================================
    GLOBAL RESET
 ======================================== */
@@ -335,5 +339,397 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .process-stage-enter {
     animation: none;
+  }
+}
+
+
+/* ========================================
+   PROJECT ATLAS HERO
+======================================== */
+
+.atlas-image-enter {
+  animation: atlas-image-enter 0.9s ease-out both;
+}
+
+@keyframes atlas-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.atlas-project-enter {
+  animation: atlas-project-enter 0.45s ease-out both;
+}
+
+@keyframes atlas-project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-image-enter,
+  .atlas-project-enter {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   OUR METHOD — TRANSFORMATION SEQUENCE
+======================================== */
+
+.method-scroll-section {
+  position: relative;
+  height: 340vh;
+  height: 340svh;
+}
+
+.method-sticky-viewport {
+  --method-navbar-height: 80px;
+
+  top: var(--method-navbar-height);
+
+  height: calc(100vh - var(--method-navbar-height));
+  height: calc(100svh - var(--method-navbar-height));
+
+  background-color: var(--method-background);
+  color: var(--method-foreground);
+
+  transition:
+    background-color 700ms ease,
+    color 500ms ease;
+}
+
+/* Dynamic theme utilities */
+
+.method-accent {
+  color: var(--method-accent);
+}
+
+.method-muted {
+  color: color-mix(
+    in srgb,
+    var(--method-foreground) 72%,
+    transparent
+  );
+}
+
+.method-header {
+  border-bottom: 1px solid
+    color-mix(
+      in srgb,
+      var(--method-foreground) 18%,
+      transparent
+    );
+}
+
+/* Background texture */
+
+.method-background-grid {
+  opacity: 0.035;
+
+  background-image:
+    linear-gradient(
+      to right,
+      currentColor 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      currentColor 1px,
+      transparent 1px
+    );
+
+  background-size: 100px 100px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 85%
+  );
+}
+
+/* Decorative stage number */
+
+.method-ghost-number {
+  font-size: clamp(16rem, 55vw, 55rem);
+
+  color: transparent;
+
+  -webkit-text-stroke: 1px
+    color-mix(
+      in srgb,
+      var(--method-foreground) 9%,
+      transparent
+    );
+
+  user-select: none;
+
+  animation: method-ghost-enter
+    900ms ease-out both;
+}
+
+@keyframes method-ghost-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Main kinetic typography */
+
+.method-stage-word {
+  font-size: clamp(2.5rem, 12.2vw, 13rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.075em;
+
+  white-space: nowrap;
+
+  animation: method-word-enter
+    750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes method-word-enter {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stage counter animation */
+
+.method-counter-enter {
+  animation: method-fade-enter
+    500ms ease-out both;
+}
+
+/* Supporting statement animation */
+
+.method-statement-enter {
+  animation: method-statement-enter
+    700ms ease-out 180ms both;
+}
+
+@keyframes method-fade-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes method-statement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress indicators */
+
+.method-progress-track {
+  background-color: color-mix(
+    in srgb,
+    var(--method-foreground) 18%,
+    transparent
+  );
+}
+
+.method-progress-fill {
+  background-color: var(--method-accent);
+}
+
+/* Keyboard navigation */
+
+.method-stage-button:focus-visible {
+  outline: 2px solid var(--method-accent);
+  outline-offset: 5px;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .method-scroll-section {
+    height: 300vh;
+    height: 300svh;
+  }
+
+  .method-sticky-viewport {
+    --method-navbar-height: 64px;
+  }
+
+  .method-stage-word {
+    font-size: clamp(2.25rem, 11.8vw, 6rem);
+    letter-spacing: -0.065em;
+  }
+
+  .method-background-grid {
+    background-size: 48px 48px;
+  }
+}
+
+/* Short landscape viewports */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .method-stage-word {
+    font-size: clamp(2rem, 7vw, 5rem);
+  }
+
+  .method-sticky-viewport {
+    min-height: 380px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .method-sticky-viewport {
+    transition: none;
+  }
+
+  .method-stage-word,
+  .method-ghost-number,
+  .method-counter-enter,
+  .method-statement-enter {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   THE AYRA FRAMEWORK
+======================================== */
+
+.framework-outline-number {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(197, 165, 114, 0.5);
+}
+
+.framework-content-enter {
+  animation: framework-content-enter
+    500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes framework-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .framework-content-enter {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   OUR METHOD — FINAL INVITATION
+======================================== */
+
+.method-cta-orbit::after {
+  content: "";
+
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  top: 50%;
+  left: 50%;
+
+  border-radius: 50%;
+
+  background: #C5A572;
+
+  animation: method-cta-orbit
+    10s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes method-cta-orbit {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg)
+      translateX(55px);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg)
+      translateX(55px);
+  }
+}
+
+@media (min-width: 768px) {
+  @keyframes method-cta-orbit {
+    from {
+      transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        translateX(71px);
+    }
+
+    to {
+      transform:
+        translate(-50%, -50%)
+        rotate(360deg)
+        translateX(71px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .method-cta-orbit::after {
+    animation: none;
+    transform:
+      translate(-50%, -50%)
+      translateX(55px);
+  }
+
+  .method-cta-orbit,
+  .method-cta-orbit * {
+    transition: none;
   }
 }
