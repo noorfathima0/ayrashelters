@@ -34,6 +34,17 @@
   padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
+.expertise-page > section.section-spacing {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+.services-page > section.section-spacing {
+  padding-block: clamp(2.5rem, 3vw, 3rem);
+}
+
+.discover-page > section.section-spacing {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
 /* ========================================
    GLOBAL RESET
 ======================================== */
@@ -164,5 +175,165 @@ img {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ========================================
+   SERVICE BLUEPRINT ANIMATIONS
+======================================== */
+
+.blueprint-drawing path,
+.blueprint-drawing rect,
+.blueprint-drawing circle,
+.blueprint-drawing ellipse {
+  animation: blueprint-reveal 1.8s ease-out both;
+}
+
+.blueprint-drawing > :nth-child(3n + 1) {
+  animation-delay: 100ms;
+}
+
+.blueprint-drawing > :nth-child(3n + 2) {
+  animation-delay: 250ms;
+}
+
+.blueprint-drawing > :nth-child(3n + 3) {
+  animation-delay: 400ms;
+}
+
+@keyframes blueprint-reveal {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 1800;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  99% {
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Blueprint scanning animation */
+
+.blueprint-scan {
+  animation: blueprint-scan 6s ease-in-out 1 both;
+}
+
+@keyframes blueprint-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Blueprint panel entrance */
+
+.blueprint-panel-enter {
+  animation: blueprint-panel-enter 0.8s ease-out both;
+}
+
+@keyframes blueprint-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-drawing *,
+  .blueprint-scan,
+  .blueprint-panel-enter {
+    animation: none !important;
+  }
+
+  .blueprint-scan {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   CAPABILITY EXPLORER
+======================================== */
+
+.capability-content-enter {
+  animation: capability-content-enter
+    0.45s ease-out both;
+}
+
+@keyframes capability-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-content-enter {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   SERVICE PROCESS JOURNAL
+======================================== */
+
+.process-stage-enter {
+  animation: process-stage-enter
+    0.45s ease-out both;
+}
+
+@keyframes process-stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-stage-enter {
+    animation: none;
   }
 }

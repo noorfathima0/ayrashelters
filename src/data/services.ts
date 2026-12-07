@@ -116,3 +116,23 @@ export const services = [
 ] as const;
 
 export type Service = (typeof services)[number];
+
+export type ServiceSlug = Service["slug"];
+
+export type ServiceId = Service["id"];
+
+export function getServiceBySlug(
+  slug: string
+): Service | undefined {
+  return services.find(
+    (service) => service.slug === slug
+  );
+}
+
+export function getServiceById(
+  id: string
+): Service | undefined {
+  return services.find(
+    (service) => service.id === id
+  );
+}
