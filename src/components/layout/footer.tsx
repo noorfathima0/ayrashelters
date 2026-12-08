@@ -17,7 +17,6 @@ const footerLinks = [
   { label: "Our Expertise", href: "/expertise" },
   { label: "Project Atlas", href: "/projects" },
   { label: "The Ayra Method", href: "/our-method" },
-  { label: "Our Footprint", href: "/footprint" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -215,6 +214,9 @@ export function Footer() {
             className="hover:text-white"
           >
             Privacy Policy
+          </Link>
+          <Link href="/terms-and-conditions">
+            Terms & Conditions
           </Link>
 
           <a

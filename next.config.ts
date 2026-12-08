@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Add the wildcard entry to allow all ngrok subdomains
+  allowedDevOrigins: ['**.ngrok-free.app'],
   turbopack: {
     root: path.resolve(__dirname),
   },
