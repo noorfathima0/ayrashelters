@@ -53,6 +53,10 @@
   padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
+.projects-page > section.section-spacing {
+  padding-block: clamp(1.5rem, 2vw, 2rem);
+}
+
 /* ========================================
    GLOBAL RESET
 ======================================== */
@@ -347,15 +351,50 @@ img {
 }
 
 
+
 /* ========================================
-   PROJECT ATLAS HERO
+   PROJECT ATLAS — CINEMATIC VIDEO HERO
 ======================================== */
 
-.atlas-image-enter {
-  animation: atlas-image-enter 0.9s ease-out both;
+.atlas-cinematic-video {
+  animation: atlas-video-reveal 1.8s ease-out both;
 }
 
-@keyframes atlas-image-enter {
+.atlas-cinematic-eyebrow {
+  animation: atlas-fade-up 0.9s ease-out 0.2s both;
+}
+
+.atlas-cinematic-line {
+  animation: atlas-text-reveal 1.2s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.atlas-cinematic-line-delay {
+  animation-delay: 0.5s;
+}
+
+.atlas-cinematic-description {
+  animation: atlas-fade-up 1s ease-out 0.8s both;
+}
+
+.atlas-cinematic-action {
+  animation: atlas-fade-up 1s ease-out 1s both;
+}
+
+.atlas-featured-number {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(161, 132, 92, 0.15);
+  pointer-events: none;
+  transition: -webkit-text-stroke 0.4s ease;
+}
+
+.group:hover .atlas-featured-number {
+  -webkit-text-stroke: 1px rgba(197, 165, 114, 0.2);
+}
+
+/* Video entrance */
+
+@keyframes atlas-video-reveal {
   from {
     opacity: 0;
     transform: scale(1.035);
@@ -367,14 +406,12 @@ img {
   }
 }
 
-.atlas-project-enter {
-  animation: atlas-project-enter 0.45s ease-out both;
-}
+/* Editorial text reveal */
 
-@keyframes atlas-project-enter {
+@keyframes atlas-text-reveal {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(110%);
   }
 
   to {
@@ -383,13 +420,33 @@ img {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .atlas-image-enter,
-  .atlas-project-enter {
-    animation: none;
+/* Supporting content entrance */
+
+@keyframes atlas-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-cinematic-video,
+  .atlas-cinematic-eyebrow,
+  .atlas-cinematic-line,
+  .atlas-cinematic-description,
+  .atlas-cinematic-action {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
 
 /* ========================================
    OUR METHOD — TRANSFORMATION SEQUENCE

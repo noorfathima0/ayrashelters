@@ -109,7 +109,11 @@ export function ProjectDialog({
         <div className="relative aspect-4/3 bg-primary md:aspect-16/8">
 
           <Image
-            src={gallery[imageIndex]}
+            src={
+              typeof gallery[imageIndex] === "string"
+                ? gallery[imageIndex]
+                : gallery[imageIndex].src
+            }
             alt={`${project.title} - image ${imageIndex + 1}`}
             fill
             sizes="(max-width: 768px) 100vw, 1024px"
@@ -184,7 +188,7 @@ export function ProjectDialog({
 
           {/* Optional specifications */}
 
-          {project.specifications &&
+          {Array.isArray(project.specifications) &&
             project.specifications.length > 0 && (
               <div className="mt-8 grid grid-cols-2 gap-6 border-y border-border py-6 md:grid-cols-3">
 

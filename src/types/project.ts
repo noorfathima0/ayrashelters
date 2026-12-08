@@ -1,43 +1,73 @@
+
 export type ProjectStatus =
-  | "completed"
-  | "ongoing"
-  | "upcoming";
+  | "running"
+  | "upcoming"
+  | "closed";
 
 export type ProjectCategory =
-  | "Residential"
-  | "Commercial"
-  | "Villa"
-  | "Farmhouse"
-  | "Plotted Development"
-  | "Renovation"
-  | "Interiors"
-  | "Infrastructure";
+  | "residential"
+  | "farmland"
+  | "mixed-use"
+  | "unclassified";
+
+export type ProjectRelationship =
+  | "ayra-development"
+  | "channel-partner"
+  | "unconfirmed";
+
+export interface ProjectMedia {
+  id: string;
+  type: "image" | "video";
+  src: string;
+  alt?: string;
+  poster?: string;
+}
+
+export interface ProjectConnectivity {
+  landmark: string;
+  distance: string;
+}
 
 export interface Project {
+  isDemo: any;
+  isDemo: any;
+  specifications: boolean;
   id: string;
   slug: string;
   title: string;
-  category?: ProjectCategory;
-  status?: ProjectStatus;
-  location: string;
-  description?: string;
-  reraNumber?: string;
-  reraRegistered?: boolean;
 
-  coverImage: string;
-  gallery: string[];
+  category: ProjectCategory;
+  status: ProjectStatus;
+  relationship: ProjectRelationship;
 
   featured: boolean;
-  isDemo?: boolean;
+  featuredOrder?: number;
 
-  area?: string;
-  year?: string;
-  client?: string;
+  location: string;
+  region: string;
+
+  description?: string;
+  developer?: string;
+  referenceCode?: string;
+
+  totalArea?: string;
+  totalPlots?: number;
+
+  plotSizes?: string[];
+  facing?: string[];
+
+  approvals?: string[];
+  reraRegistered?: true;
+  reraNumber?: string;
+
+  highlights?: string[];
+  amenities?: string[];
+  connectivity?: ProjectConnectivity[];
+
+  coverImage: string;
+  gallery: ProjectMedia[];
+  previewVideo?: string;
   brochure?: string;
-  mapUrl?: string;
 
-  specifications?: {
-    label: string;
-    value: string;
-  }[];
+  mapUrl?: string;
 }

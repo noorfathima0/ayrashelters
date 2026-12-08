@@ -1,21 +1,19 @@
 
 import type { Metadata } from "next";
 
-import {
-  AtlasHero,
-} from "@/components/sections/projects/atlas-hero";
+import { ProjectAtlasExperience } from "@/components/projects/project-atlas-experience";
 
 export const metadata: Metadata = {
   title: "Project Atlas | Ayra Shelters",
 
   description:
-    "Explore the Ayra Shelters project portfolio, featuring real estate developments, residential spaces and property opportunities.",
+    "Explore the Ayra Shelters project portfolio, featuring residential plotted developments, managed farmland and upcoming real estate opportunities.",
 
   openGraph: {
     title: "Project Atlas | Ayra Shelters",
 
     description:
-      "Discover the developments, spaces and property opportunities that define the Ayra Shelters portfolio.",
+      "A collection of places. A world of possibilities. Discover the Ayra Shelters project portfolio.",
 
     type: "website",
   },
@@ -23,21 +21,9 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="bg-background">
+    <main className="bg-background projects-page">
 
-      {/* 01 — Atlas Hero */}
-
-      <AtlasHero />
-
-      {/* 02 — Portfolio at a Glance */}
-
-      {/* 03 — Featured Developments */}
-
-      {/* 04 — Project Explorer */}
-
-      {/* 05 — Geographical Atlas */}
-
-      {/* 06 — Discover Your Opportunity */}
+      <ProjectAtlasExperience />
 
     </main>
   );
