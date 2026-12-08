@@ -23,20 +23,16 @@ export function Navbar() {
     (item) => item.href !== "/contact"
   );
 
-  // Only the Home page (/) has the transparent full-bleed Hero at the top.
   const isHomePage = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
-      // When scrolled past a small threshold (e.g. 50px), turn solid.
       setScrolled(window.scrollY > 50);
     };
 
     handleScroll();
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -69,13 +65,9 @@ export function Navbar() {
   }, [menuOpen]);
 
   function isActive(href: string) {
-    return (
-      pathname === href ||
-      pathname.startsWith(`${href}/`)
-    );
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
-  // Transparent only if on the home page, at the top, and the mobile menu is closed.
   const isTransparent = isHomePage && !scrolled && !menuOpen;
 
   return (
@@ -90,18 +82,20 @@ export function Navbar() {
       <Container>
         <div
           className={cn(
-            "flex items-center justify-between gap-8",
+            "flex items-center justify-between gap-4 sm:gap-6 lg:gap-8",
             "transition-all duration-300",
-            scrolled ? "h-16 lg:h-18" : "h-18 lg:h-22"
+            // ✅ Compact heights: mobile-first, scale up on larger screens
+            scrolled
+              ? "h-12 sm:h-14 lg:h-16"
+              : "h-14 sm:h-16 lg:h-18"
           )}
         >
           {/* Brand */}
           <div
             className={cn(
               "transition-all duration-300 flex items-center",
-              // If your Logo relies on currentColor, it'll turn white. 
-              // If it's hardcoded, this wrapper won't change the SVG fill, 
-              // you may need to pass an `inverted` prop to your Logo component.
+              // Slightly shrink logo on mobile for better proportion
+              "scale-90 sm:scale-100 origin-left",
               isTransparent ? "text-white" : "text-primary"
             )}
           >
@@ -117,9 +111,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={
-                  isActive(item.href) ? "page" : undefined
-                }
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "group relative py-2 text-sm font-medium",
                   "transition-colors duration-300",
@@ -139,9 +131,7 @@ export function Navbar() {
                     "absolute bottom-0 left-0 h-px",
                     "transition-all duration-300",
                     isTransparent ? "bg-white" : "bg-accent-dark",
-                    isActive(item.href)
-                      ? "w-full"
-                      : "w-0 group-hover:w-full"
+                    isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
                   )}
                 />
               </Link>
@@ -153,8 +143,8 @@ export function Navbar() {
             <div
               className={cn(
                 "transition-all duration-300",
-                // In transparent mode, force the Button to be white with black text.
-                isTransparent && "[&_a]:bg-white [&_a]:text-black [&_a:hover]:bg-white/90"
+                isTransparent &&
+                  "[&_a]:bg-white [&_a]:text-black [&_a:hover]:bg-white/90"
               )}
             >
               <Button href="/contact" arrow>
@@ -163,7 +153,7 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile toggle — slightly smaller on mobile */}
           <button
             id="mobile-menu-toggle"
             type="button"
@@ -172,13 +162,14 @@ export function Navbar() {
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
             className={cn(
-              "flex size-11 items-center justify-center rounded-button lg:hidden transition-colors duration-300",
+              "flex size-10 sm:size-11 items-center justify-center rounded-button lg:hidden",
+              "transition-colors duration-300",
               isTransparent
                 ? "border-white/40 text-white"
                 : "border-border text-primary"
             )}
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </Container>
@@ -195,8 +186,8 @@ export function Navbar() {
             transition={{ duration: reduceMotion ? 0 : 0.25 }}
             className="absolute left-0 top-full w-full max-h-[80dvh] overflow-y-auto border-b border-border bg-background shadow-lg lg:hidden"
           >
-            <Container className="py-8">
-              <p className="text-eyebrow text-accent-dark mb-6">
+            <Container className="py-6 sm:py-8">
+              <p className="text-eyebrow text-accent-dark mb-5 sm:mb-6">
                 Explore Ayra
               </p>
 
@@ -205,32 +196,27 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={
-                    isActive(item.href) ? "page" : undefined
-                  }
-                  className="group flex items-center justify-between border-b border-border py-5"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="group flex items-center justify-between border-b border-border py-4 sm:py-5"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <span className="text-xs text-accent-dark">
                       0{index + 1}
                     </span>
 
-                    <span className="font-heading text-2xl font-semibold">
+                    <span className="font-heading text-xl sm:text-2xl font-semibold">
                       {item.label}
                     </span>
                   </div>
 
-                  <ArrowUpRight
-                    size={20}
-                    className="text-secondary"
-                  />
+                  <ArrowUpRight size={20} className="text-secondary" />
                 </Link>
               ))}
 
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-8 flex items-center justify-between rounded-button bg-primary px-6 py-4 text-white"
+                className="mt-6 sm:mt-8 flex items-center justify-between rounded-button bg-primary px-5 sm:px-6 py-3.5 sm:py-4 text-white"
               >
                 Let&apos;s Build Together
                 <ArrowUpRight size={20} />

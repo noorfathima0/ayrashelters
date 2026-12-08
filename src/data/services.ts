@@ -17,7 +17,7 @@ export const services = [
       "Interior Works",
     ],
 
-    image: "/images/services/construction.png",
+    image: "/images/services/construction.webp",
   },
   {
     id: "02",
@@ -36,7 +36,7 @@ export const services = [
       "Property-related Legal Assistance",
     ],
 
-    image: "/images/services/documentation.png",
+    image: "/images/services/documentation.webp",
   },
   {
     id: "03",
@@ -50,7 +50,7 @@ export const services = [
       "RCC Compound Wall Construction",
     ],
 
-    image: "/images/services/compound-walls.png",
+    image: "/images/services/compound-walls.webp",
   },
   {
     id: "04",
@@ -66,7 +66,7 @@ export const services = [
       "Joint Venture Agreements (JVA)",
     ],
 
-    image: "/images/services/plotted-development.png",
+    image: "/images/services/plotted-development.webp",
   },
   {
     id: "05",
@@ -80,7 +80,7 @@ export const services = [
       "Complete Interior Solutions",
     ],
 
-    image: "/images/services/interiors.png",
+    image: "/images/services/interiors.webp",
   },
   {
     id: "06",
@@ -96,7 +96,7 @@ export const services = [
       "Developer Partnerships",
     ],
 
-    image: "/images/services/channel-partnerships.png",
+    image: "/images/services/channel-partnerships.webp",
   },
   {
     id: "07",
@@ -111,7 +111,7 @@ export const services = [
       "Dubai Property Investment",
     ],
 
-    image: "/images/services/investment.png",
+    image: "/images/services/investment.webp",
   },
 ] as const;
 

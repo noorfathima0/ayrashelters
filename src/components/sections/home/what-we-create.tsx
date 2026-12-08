@@ -167,63 +167,21 @@ export function WhatWeCreate() {
           </div>
 
           {/* Featured service image */}
-          <div className="order-1 lg:order-2">
-
-            <div className="relative isolate aspect-4/3 overflow-hidden rounded-card bg-primary lg:sticky lg:top-28 lg:aspect-4/3">
-
-              <Image
-                key={activeService.image}
-                src={activeService.image}
-                alt={activeService.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain object-center"
-              />
-
-              {/* Gradient */}
-              <div className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-black/10" />
-
-              {/* Image index */}
-              <div className="absolute left-5 top-5 md:left-7 md:top-7">
-                <span className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-xs text-white backdrop-blur-md">
-                  {activeService.id} / 0{services.length}
-                </span>
-              </div>
-
-              {/* Architectural corner detail */}
-              <div
-                aria-hidden="true"
-                className="absolute right-5 top-5 size-6 border-r border-t border-white/60 md:right-7 md:top-7"
-              />
-
-              {/* Image caption */}
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-
-                <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-white/80">
-                  {activeService.category}
-                </p>
-
-                <div className="flex items-end justify-between gap-4">
-
-                  <p className="font-heading text-2xl font-semibold leading-tight md:text-4xl">
-                    {activeService.title}
-                  </p>
-
-                  <Link
-                    href={`/expertise/${activeService.slug}`}
-                    aria-label={`Explore ${activeService.title}`}
-                    className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/50 transition-colors hover:bg-white hover:text-primary"
-                  >
-                    <ArrowUpRight size={21} aria-hidden="true" />
-                  </Link>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
+<div className="order-1 lg:order-2">
+  <div className="lg:sticky lg:top-28">
+    <div className="relative isolate aspect-4/3 overflow-hidden rounded-card bg-primary">
+      <Image
+        key={activeService.image}
+        src={activeService.image}
+        alt={activeService.title}
+        fill
+        sizes="(max-width: 1024px) 100vw, 55vw"
+        className="object-cover object-center"
+      />
+      ...
+    </div>
+  </div>
+</div>
 
         </div>
 

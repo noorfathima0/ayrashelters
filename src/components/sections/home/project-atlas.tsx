@@ -11,19 +11,8 @@ import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectDialog } from "@/components/projects/project-dialog";
 import { featuredProjects } from "@/data/projects";
 import type { Project, ProjectStatus } from "@/types/project";
-import { cn } from "@/lib/utils";
 
 type Filter = "all" | ProjectStatus;
-
-const filters: {
-  label: string;
-  value: Filter;
-}[] = [
-  { label: "All Projects", value: "all" },
-  { label: "Completed", value: "completed" },
-  { label: "Ongoing", value: "ongoing" },
-  { label: "Upcoming", value: "upcoming" },
-];
 
 export function ProjectAtlas() {
   const [activeFilter, setActiveFilter] =
@@ -85,30 +74,6 @@ export function ProjectAtlas() {
 
         </div>
 
-        {/* Filter navigation */}
-
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-white/15 pb-4 md:mt-8">
-
-          {filters.map((filter) => (
-            <button
-              key={filter.value}
-              type="button"
-              aria-pressed={activeFilter === filter.value}
-              onClick={() => setActiveFilter(filter.value)}
-              className={cn(
-                "min-h-10 rounded-full border px-4 py-2",
-                "text-xs font-medium transition-colors",
-                "md:px-6 md:text-sm",
-                activeFilter === filter.value
-                  ? "border-white bg-white text-primary"
-                  : "border-white/20 text-white/70 hover:border-white hover:text-white"
-              )}
-            >
-              {filter.label}
-            </button>
-          ))}
-
-        </div>
 
         {/* Project count */}
 

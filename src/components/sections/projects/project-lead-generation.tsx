@@ -24,7 +24,7 @@ export function ProjectLeadGeneration() {
   return (
     <section
       id="project-enquiry"
-      className="relative isolate overflow-hidden bg-[#E7E3DC] py-16 md:py-24"
+      className="relative isolate overflow-hidden bg-#E7E3DC py-16 md:py-24"
     >
 
       {/* ==================================

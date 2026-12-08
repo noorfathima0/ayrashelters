@@ -1,13 +1,9 @@
-
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowUp
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-import { Logo } from "@/components/layout/logo";
+import { LogoWhite } from "@/components/layout/logo";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -35,31 +31,11 @@ function XBrandIcon({ size = 17 }: { size?: number }) {
 }
 
 const socialLinks = [
-  {
-    label: "Instagram",
-    href: siteConfig.social.instagram,
-    icon: FaInstagram,
-  },
-  {
-    label: "Facebook",
-    href: siteConfig.social.facebook,
-    icon: FaFacebookF,
-  },
-  {
-    label: "LinkedIn",
-    href: siteConfig.social.linkedin,
-    icon: FaLinkedinIn,
-  },
-  {
-    label: "YouTube",
-    href: siteConfig.social.youtube,
-    icon: FaYoutube,
-  },
-  {
-    label : "X",
-    href: siteConfig.social.x,
-    icon: XBrandIcon,
-  }
+  { label: "Instagram", href: siteConfig.social.instagram, icon: FaInstagram },
+  { label: "Facebook", href: siteConfig.social.facebook, icon: FaFacebookF },
+  { label: "LinkedIn", href: siteConfig.social.linkedin, icon: FaLinkedinIn },
+  { label: "YouTube", href: siteConfig.social.youtube, icon: FaYoutube },
+  { label: "X", href: siteConfig.social.x, icon: XBrandIcon },
 ];
 
 export function Footer() {
@@ -69,16 +45,15 @@ export function Footer() {
     <footer className="overflow-hidden bg-primary text-white">
       <Container>
         {/* Top CTA */}
-        <div className="grid gap-5 border-b border-white/15 py-8 lg:grid-cols-[1fr_auto] lg:items-end lg:py-12">
+        <div className="grid gap-4 border-b border-white/15 py-6 sm:py-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-6 lg:py-10">
           <div>
-            <p className="text-eyebrow mb-6 text-accent">
+            <p className="text-eyebrow mb-3 sm:mb-4 text-accent">
               Your vision. Our expertise.
             </p>
 
-            <h2 className="font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[1.05] tracking-tight">
+            <h2 className="font-heading text-[clamp(1.75rem,5vw,4rem)] font-bold leading-[1.08] tracking-tight">
               Great things begin
-              <br className="hidden md:block" />
-              with a conversation.
+              <br className="hidden md:block" /> with a conversation.
             </h2>
           </div>
 
@@ -94,18 +69,17 @@ export function Footer() {
         </div>
 
         {/* Main footer */}
-        <div className="grid gap-7 py-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:py-10">
+        <div className="grid gap-6 py-6 sm:gap-8 sm:py-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <Logo dark />
+            <LogoWhite dark />
 
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/65">
-              Building beyond boundaries through thoughtful
-              design, quality construction and system-driven
-              development.
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              Building beyond boundaries through thoughtful design, quality
+              construction and system-driven development.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               {socialLinks
                 .filter((social) => Boolean(social.href))
                 .map((social) => (
@@ -115,9 +89,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-primary"
+                    className="flex size-9 sm:size-10 items-center justify-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-primary"
                   >
-                    <social.icon size={17} />
+                    <social.icon size={16} />
                   </a>
                 ))}
             </div>
@@ -125,14 +99,9 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-eyebrow mb-6 text-white/50">
-              Explore
-            </h3>
+            <h3 className="text-eyebrow mb-4 text-white/50">Explore</h3>
 
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-col gap-3"
-            >
+            <nav aria-label="Footer navigation" className="flex flex-col gap-2.5">
               {footerLinks.map((item) => (
                 <Link
                   key={item.href}
@@ -140,7 +109,6 @@ export function Footer() {
                   className="group flex w-fit items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
                 >
                   {item.label}
-
                   <ArrowUpRight
                     size={13}
                     className="opacity-0 transition-opacity group-hover:opacity-100"
@@ -152,11 +120,9 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-eyebrow mb-6 text-white/50">
-              Get in Touch
-            </h3>
+            <h3 className="text-eyebrow mb-4 text-white/50">Get in Touch</h3>
 
-            <div className="space-y-4 text-sm text-white/75">
+            <div className="space-y-3 text-sm text-white/75">
               {siteConfig.contact.address && (
                 <address className="not-italic leading-relaxed">
                   {siteConfig.contact.address}
@@ -204,27 +170,19 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2 py-4 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} Ayra Shelters. All rights reserved.
-          </p>
+        <div className="flex flex-col gap-2 py-3.5 text-xs text-white/60 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <p>© {year} Ayra Shelters. All rights reserved.</p>
 
-          <Link
-            href="/privacy-policy"
-            className="hover:text-white"
-          >
+          <Link href="/privacy-policy" className="hover:text-white">
             Privacy Policy
           </Link>
-          <Link href="/terms-and-conditions">
+
+          <Link href="/terms-and-conditions" className="hover:text-white">
             Terms & Conditions
           </Link>
 
-          <a
-            href="#top"
-            className="flex w-fit items-center gap-2 hover:text-white"
-          >
-            Back to top
-            <ArrowUp size={15} />
+          <a href="https://www.vibecodestudio.in/" target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 hover:text-white">
+            Developed by VibeCode.Studio
           </a>
         </div>
       </Container>

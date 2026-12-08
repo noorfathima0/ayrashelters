@@ -4,6 +4,7 @@ export const siteConfig = {
   tagline: "Building Beyond Boundaries",
 
   logo: "/images/brand/logo.webp",
+  logowhite: "/images/brand/logowhite.webp",
 
   contact: {
     phone: "+917892822219",
