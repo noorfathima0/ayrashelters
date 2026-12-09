@@ -14,16 +14,15 @@
     linear-gradient(90deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 28%));
 }
 
-/* The headline moves as one piece. This keeps the existing span class valid. */
 .lastLine {
   display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :global(body):has(:global(#hero-heading)) {
-    --ayra-image-in: 250ms;
-    --ayra-image-hold: 300ms;
-    --ayra-image-open: 900ms;
+    --ayra-image-in: 400ms;
+    --ayra-image-hold: 500ms; /* Slightly longer hold before opening */
+    --ayra-image-open: 1600ms; /* Slower opening */
     --ayra-open-start: calc(var(--ayra-image-in) + var(--ayra-image-hold));
     --ayra-open-end: calc(var(--ayra-open-start) + var(--ayra-image-open));
   }
@@ -32,34 +31,33 @@
     animation:
       imageFadeIn var(--ayra-image-in) ease-out both,
       imageOpen var(--ayra-image-open) var(--ayra-open-start)
-        cubic-bezier(0.76, 0, 0.24, 1) both;
+        cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   :global(#hero-heading) {
-    animation: riseIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: riseIn 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   :global(body):has(:global(#hero-heading)) > :global(header) {
-    animation: navbarIn 400ms var(--ayra-open-end) ease-out both;
+    animation: navbarIn 600ms var(--ayra-open-end) ease-out both;
   }
 
   p.details {
-    animation: riseIn 420ms calc(var(--ayra-open-end) + 90ms) ease-out both;
+    animation: riseIn 700ms calc(var(--ayra-open-end) + 100ms) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   div.details {
-    animation: fadeIn 420ms calc(var(--ayra-open-end) + 160ms) ease-out both;
+    animation: fadeIn 800ms calc(var(--ayra-open-end) + 200ms) ease-out both;
   }
 
   div.details > div:first-child {
-    animation: riseIn 420ms calc(var(--ayra-open-end) + 160ms) ease-out both;
+    animation: riseIn 700ms calc(var(--ayra-open-end) + 200ms) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   div.details > div:last-child {
-    animation: riseIn 420ms calc(var(--ayra-open-end) + 250ms) ease-out both;
+    animation: riseIn 700ms calc(var(--ayra-open-end) + 350ms) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  /* Reveal focused controls immediately if someone tabs during the intro. */
   :global(body):has(:global(#hero-heading)) > :global(header:focus-within),
   div.details:focus-within,
   div.details:focus-within > div {
@@ -79,7 +77,6 @@
       calc(50% - var(--window-half-size))
     );
   }
-
   to {
     clip-path: inset(0);
   }
@@ -88,9 +85,8 @@
 @keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(24px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -102,7 +98,6 @@
     opacity: 0;
     transform: translateY(-12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -118,36 +113,58 @@
   text-wrap: balance;
 }
 
+/* =========================================
+   ENTERING FROM SIDES ANIMATION
+   ========================================= */
+
 @media (prefers-reduced-motion: no-preference) {
-  .headlineFirst {
-    animation: ayraTitleUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
+  /* Add a container to clip the text so it literally slides into frame */
+  .headlineFirst,
   .headlineLast {
-    animation: ayraTitleAcross 580ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity, filter;
+  }
+
+  /* Slides in from the LEFT */
+  .headlineFirst {
+    animation: enterLeft 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Slides in from the RIGHT (with a slight delay) */
+  .headlineLast {
+    animation: enterRight 1600ms 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-@keyframes ayraTitleUp {
-  from {
+@keyframes enterLeft {
+  0% {
     opacity: 0;
-    transform: translateY(0.36em);
+    transform: translateX(-100px);
+    filter: blur(10px);
   }
-
-  to {
+  30% {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0px);
   }
-}
-
-@keyframes ayraTitleAcross {
-  from {
-    opacity: 0;
-    transform: translateX(0.48em);
-  }
-
-  to {
+  100% {
     opacity: 1;
     transform: translateX(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes enterRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+    filter: blur(10px);
+  }
+  30% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0px);
   }
 }
