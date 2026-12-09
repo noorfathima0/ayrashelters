@@ -29,7 +29,7 @@ export function Hero() {
       <Container className="flex min-h-0 flex-1 flex-col pt-24 pb-4 lg:pt-28 lg:pb-6">
         {/* ✅ my-auto + smaller vertical padding; min-h-0 prevents overflow */}
         <div className="my-auto min-h-0 py-6 sm:py-8 lg:py-10">
-          <p className={`${styles.details} text-eyebrow text-white/85`}>
+          <p className={`${styles.details} text-eyebrow text-brand-gold/85`}>
             Real Estate &amp; Construction
           </p>
 

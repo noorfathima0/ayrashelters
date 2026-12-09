@@ -1,10 +1,4 @@
-
-import {
-  ArrowUpRight,
-  Phone,
-  Mail,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -14,204 +8,122 @@ export function LetsBuildTogether() {
   return (
     <Section
       id="lets-build-together"
-      dark
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden bg-secondary/15 py-10 md:py-14"
     >
-      {/* Architectural background grid */}
-
+      {/* Architectural grid — dark lines on light bg */}
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-0
-          -z-10 opacity-[0.035]
-          bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)]
-          bg-size-[80px_80px]
+          pointer-events-none absolute inset-0 -z-10 opacity-[0.05]
+          bg-[linear-gradient(to_right,var(--color-primary,#171A19)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-primary,#171A19)_1px,transparent_1px)]
+          bg-[length:80px_80px]
         "
       />
 
       <Container>
         {/* Section label */}
-
-        <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/15 pb-3">
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-primary/15 pb-2.5 sm:mb-5 sm:pb-3">
           <div className="flex items-center gap-3">
-            <span className="size-2 bg-brand-gold" />
+            <span className="size-2 shrink-0 bg-accent-dark" />
 
-            <span className="text-eyebrow text-brand-gold">
+            <span className="text-eyebrow text-accent-dark">
               Let&apos;s Build Together
             </span>
           </div>
 
-          <span className="text-[10px] tracking-widest text-white/50 sm:text-xs">
+          <span className="shrink-0 text-[10px] tracking-widest text-secondary sm:text-xs">
             07 / CONNECT
           </span>
         </div>
 
         {/* Main layout */}
-
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
-
+        <div className="grid gap-5 md:gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-9 xl:gap-11">
           {/* Left editorial content */}
-
-          <div>
-            <p className="text-eyebrow text-brand-gold">
+          <div className="min-w-0">
+            <p className="text-eyebrow text-accent-dark">
               Your vision. Our expertise.
             </p>
 
-            <h2
-              className="
-                mt-6 font-heading
-                text-[clamp(2.25rem,4.2vw,4.5rem)]
-                font-semibold leading-[1.05]
-                tracking-[-0.055em]
-              "
-            >
+            <h2 className="mt-3 font-heading text-[clamp(1.75rem,3.8vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-primary sm:mt-4 xl:mt-5">
               Great things
-              <span className="block">
-                begin with a
-              </span>
-
-              <span className="block text-brand-gold">
-                conversation.
-              </span>
+              <span className="block">begin with a</span>
+              <span className="block text-accent-dark">conversation.</span>
             </h2>
 
-            <p className="mt-6 max-w-lg text-body leading-relaxed text-white/65">
-              Whether you&apos;re planning a new development,
-              transforming an existing space or exploring
-              property opportunities, we&apos;re ready to
-              understand your vision.
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-secondary sm:mt-4 xl:mt-5">
+              Whether you&apos;re planning a new development, transforming an
+              existing space or exploring property opportunities, we&apos;re
+              ready to understand your vision.
             </p>
 
             {/* Direct contact options */}
-
-            <div className="mt-10 max-w-lg border-t border-white/15">
+            <div className="mt-5 max-w-lg border-t border-primary/15 sm:mt-6 xl:mt-8">
               <a
                 href="tel:+917892822219"
-                className="
-                  group flex items-center gap-4
-                  border-b border-white/15 py-4
-                  transition-colors hover:text-brand-gold
-                "
+                className="group flex items-center gap-3 border-b border-primary/15 py-2.5 transition-colors hover:text-accent-dark sm:gap-4 sm:py-3"
               >
-                <Phone
-                  size={19}
-                  className="text-brand-gold"
-                  aria-hidden="true"
-                />
-
-                <div className="flex-1">
-                  <p className="text-xs text-white/50">
-                    Give us a call
-                  </p>
-
-                  <p className="mt-1 text-sm font-medium">
+                <Phone size={18} className="shrink-0 text-accent-dark" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] text-secondary sm:text-xs">Give us a call</p>
+                  <p className="mt-0.5 text-sm font-medium text-primary">
                     +91 78928 22219
                   </p>
                 </div>
-
-                <ArrowUpRight size={17} />
+                <ArrowUpRight size={17} className="shrink-0 text-secondary" />
               </a>
 
               <a
                 href="mailto:info@ayrashelters.com"
-                className="
-                  group flex items-center gap-4
-                  border-b border-white/15 py-4
-                  transition-colors hover:text-brand-gold
-                "
+                className="group flex items-center gap-3 border-b border-primary/15 py-2.5 transition-colors hover:text-accent-dark sm:gap-4 sm:py-3"
               >
-                <Mail
-                  size={19}
-                  className="text-brand-gold"
-                  aria-hidden="true"
-                />
-
+                <Mail size={18} className="shrink-0 text-accent-dark" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-white/50">
-                    Write to us
-                  </p>
-
-                  <p className="mt-1 break-all text-sm font-medium">
+                  <p className="text-[11px] text-secondary sm:text-xs">Write to us</p>
+                  <p className="mt-0.5 break-all text-sm font-medium text-primary">
                     info@ayrashelters.com
                   </p>
                 </div>
-
-                <ArrowUpRight size={17} />
+                <ArrowUpRight size={17} className="shrink-0 text-secondary" />
               </a>
 
               <a
                 href="https://wa.me/918778785266"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="
-                  group flex items-center gap-4
-                  border-b border-white/15 py-5
-                  transition-colors hover:text-brand-gold
-                "
+                className="group flex items-center gap-3 border-b border-primary/15 py-2.5 transition-colors hover:text-accent-dark sm:gap-4 sm:py-3"
               >
-                <MessageCircle
-                  size={19}
-                  className="text-brand-gold"
-                  aria-hidden="true"
-                />
-
-                <div className="flex-1">
-                  <p className="text-xs text-white/50">
-                    Chat with us
-                  </p>
-
-                  <p className="mt-1 text-sm font-medium">
+                <MessageCircle size={18} className="shrink-0 text-accent-dark" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] text-secondary sm:text-xs">Chat with us</p>
+                  <p className="mt-0.5 text-sm font-medium text-primary">
                     +91 87787 85266
                   </p>
                 </div>
-
-                <ArrowUpRight size={17} />
+                <ArrowUpRight size={17} className="shrink-0 text-secondary" />
               </a>
             </div>
           </div>
 
           {/* Right enquiry panel */}
-
-          <div
-            className="
-              relative rounded-card
-              border border-white/15
-              bg-white/4 p-5
-              backdrop-blur-sm
-              sm:p-6 xl:p-7
-            "
-          >
-            {/* Decorative architectural corners */}
-
+          <div className="relative min-w-0 rounded-card border border-primary/15 bg-white/60 p-4 backdrop-blur-sm sm:p-5 lg:p-5 xl:p-6">
             <span
               aria-hidden="true"
-              className="
-                absolute -left-px -top-px
-                size-5 border-l border-t
-                border-brand-gold
-              "
+              className="absolute -left-px -top-px size-4 border-l border-t border-accent-dark sm:size-5"
             />
-
             <span
               aria-hidden="true"
-              className="
-                absolute -bottom-px -right-px
-                size-5 border-b border-r
-                border-brand-gold
-              "
+              className="absolute -bottom-px -right-px size-4 border-b border-r border-accent-dark sm:size-5"
             />
 
-            <p className="text-eyebrow text-brand-gold">
-              Start here
-            </p>
+            <p className="text-eyebrow text-accent-dark">Start here</p>
 
-            <h3 className="mt-3 font-heading text-3xl font-semibold tracking-tight">
+            <h3 className="mt-2 font-heading text-xl font-semibold tracking-tight text-primary sm:text-2xl">
               Tell us your vision.
             </h3>
 
-            <p className="mb-8 mt-3 text-sm leading-relaxed text-white/60">
-              Share a few details about what you have
-              in mind, and let&apos;s explore the possibilities.
+            <p className="mb-4 mt-1.5 text-sm leading-relaxed text-secondary sm:mb-5 sm:mt-2">
+              Share a few details about what you have in mind, and let&apos;s
+              explore the possibilities.
             </p>
 
             <EnquiryForm />
@@ -219,13 +131,12 @@ export function LetsBuildTogether() {
         </div>
 
         {/* Closing statement */}
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 lg:mt-12">
-          <p className="text-xs uppercase tracking-[0.2em] text-white/50">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-primary/15 pt-3.5 sm:mt-6 sm:pt-4 lg:mt-8">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-secondary sm:text-xs">
             Ayra Shelters
           </p>
 
-          <p className="font-heading text-sm font-medium text-brand-gold">
+          <p className="font-heading text-xs font-medium text-accent-dark sm:text-sm">
             Building Beyond Boundaries.
           </p>
         </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -15,97 +14,74 @@ import type { Project, ProjectStatus } from "@/types/project";
 type Filter = "all" | ProjectStatus;
 
 export function ProjectAtlas() {
-  const [activeFilter, setActiveFilter] =
-    useState<Filter>("all");
-
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const [activeFilter, setActiveFilter] = useState<Filter>("all");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const visibleProjects = featuredProjects
     .filter(
       (project) =>
-        activeFilter === "all" ||
-        project.status === activeFilter
+        activeFilter === "all" || project.status === activeFilter
     )
     .slice(0, 3);
 
   return (
-    <Section
-      id="project-atlas"
-      dark
-      className="overflow-hidden"
+    <Section 
+      id="project-atlas" 
+      dark 
+      // ✅ Override the default huge section padding
+      className="overflow-hidden py-10 md:py-14 lg:py-16" 
     >
       <Container>
-
         {/* Section label */}
-
-        <div className="mb-6 flex items-center justify-between border-b border-white/15 pb-3">
-
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-white/15 pb-2.5 sm:mb-5 sm:pb-3">
           <div className="flex items-center gap-3">
-            <span className="size-2 bg-brand-gold" />
-
+            <span className="size-2 shrink-0 bg-brand-gold" />
             <span className="text-eyebrow text-brand-gold">
               Project Atlas
             </span>
           </div>
-
-          <span className="text-[10px] tracking-widest text-white/50 sm:text-xs">
+          <span className="shrink-0 text-[10px] tracking-widest text-white/50 sm:text-xs">
             03 / OUR WORK
           </span>
-
         </div>
 
         {/* Introduction */}
-
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
-
+        <div className="grid gap-3 md:grid-cols-2 md:items-end md:gap-6 lg:gap-10">
           <h2 className="heading-section">
             Spaces that
-            <span className="block text-brand-gold">
-              define us.
-            </span>
+            <span className="block text-brand-gold">define us.</span>
           </h2>
-
-          <p className="max-w-md text-body text-white/65 lg:justify-self-end">
-            Every project tells a different story.
-            Explore our work across construction,
-            development and transformation.
+          <p className="max-w-md text-sm text-white/65 md:text-body md:justify-self-end">
+            Every project tells a different story. Explore our work across
+            construction, development and transformation.
           </p>
-
         </div>
 
-
-        {/* Project count */}
-
+        {/* Project count — tightened margins */}
         <div
           aria-live="polite"
-          className="my-6 flex items-center justify-between"
+          className="my-4 flex items-center justify-between gap-3 sm:my-5"
         >
-          <span className="text-xs text-white/50">
+          <span className="text-[11px] text-white/50 sm:text-xs">
             Showing {visibleProjects.length} featured
-            {visibleProjects.length === 1
-              ? " project"
-              : " projects"}
+            {visibleProjects.length === 1 ? " project" : " projects"}
           </span>
-
-          <span className="text-[10px] uppercase tracking-widest text-white/50">
+          <span className="shrink-0 text-[10px] uppercase tracking-widest text-white/50">
             Selected Works
           </span>
         </div>
 
-        {/* Asymmetrical project gallery */}
-
+        {/* Gallery — tighter gaps to bring cards closer to the text above */}
         {visibleProjects.length === 3 ? (
-          <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr] md:gap-5">
-
-            <ProjectCard
-              project={visibleProjects[0]}
-              onSelect={setSelectedProject}
-              large
-            />
-
-            <div className="grid gap-4 md:gap-5">
-
+          <div className="grid gap-3 md:grid-cols-[1.15fr_0.85fr] md:gap-4 lg:gap-5">
+            <div className="min-w-0">
+              <ProjectCard
+                project={visibleProjects[0]}
+                onSelect={setSelectedProject}
+                large
+              />
+            </div>
+            <div className="grid min-w-0 gap-3 md:gap-4 lg:gap-5">
               {visibleProjects.slice(1).map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -113,13 +89,10 @@ export function ProjectAtlas() {
                   onSelect={setSelectedProject}
                 />
               ))}
-
             </div>
-
           </div>
         ) : visibleProjects.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2">
-
+          <div className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:gap-5">
             {visibleProjects.map((project) => (
               <ProjectCard
                 key={project.id}
@@ -127,60 +100,43 @@ export function ProjectAtlas() {
                 onSelect={setSelectedProject}
               />
             ))}
-
           </div>
         ) : (
-          <div className="border border-white/15 py-12 text-center">
-
+          <div className="border border-white/15 py-8 text-center sm:py-12">
             <p className="text-sm text-white/60">
               No featured projects in this category yet.
             </p>
-
             <button
               type="button"
               onClick={() => setActiveFilter("all")}
-              className="mt-4 text-sm text-brand-gold underline"
+              className="mt-3 text-sm text-brand-gold underline sm:mt-4"
             >
               View all projects
             </button>
-
           </div>
         )}
 
-        {/* Bottom CTA */}
-
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-5">
-
-          <p className="max-w-sm text-sm text-white/60">
-            Discover more of our work, from initial
-            concepts to completed developments.
+        {/* Bottom CTA — reduced spacing */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 sm:mt-6 sm:gap-6 sm:pt-5">
+          <p className="max-w-sm text-[13px] text-white/60 sm:text-sm">
+            Discover more of our work, from initial concepts to completed
+            developments.
           </p>
-
           <Link
             href="/projects"
-            className="
-              group inline-flex min-h-11 items-center
-              gap-4 rounded-button border border-white/30
-              px-6 py-3 text-sm font-semibold
-              transition-colors hover:bg-white
-              hover:text-primary
-            "
+            className="group inline-flex min-h-10 items-center gap-3 rounded-button border border-white/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white hover:text-primary sm:min-h-11 sm:gap-4 sm:px-6 sm:py-3"
           >
             Explore Project Atlas
-
             <ArrowUpRight
               size={18}
               aria-hidden="true"
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
-
         </div>
-
       </Container>
 
       {/* Project details dialog */}
-
       {selectedProject && (
         <ProjectDialog
           key={selectedProject.id}
@@ -188,7 +144,6 @@ export function ProjectAtlas() {
           onClose={() => setSelectedProject(null)}
         />
       )}
-
     </Section>
   );
 }

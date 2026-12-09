@@ -10,10 +10,10 @@ interface EnquiryFormProps {
 }
 
 const inputClass = `
-  w-full rounded-sm border border-white/20
-  bg-white/5 px-4 py-3
-  text-sm text-white
-  placeholder:text-white/40
+  w-full rounded-sm border border-brand-black/20
+  bg-brand-black/5 px-3 py-2 sm:px-4 sm:py-2.5
+  text-sm text-brand-black/90 placeholder:text-sm
+  placeholder:text-brand-black/40
   outline-none transition-colors
   focus:border-brand-gold
 `;
@@ -57,13 +57,13 @@ export function EnquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5"
+      className="space-y-2 sm:space-y-3"
     >
       {/* Name and phone */}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-2 block text-xs font-medium text-white/70">
+          <span className="mb-1.5 block text-xs font-medium text-brand-black/70">
             Your name *
           </span>
 
@@ -80,7 +80,7 @@ export function EnquiryForm({
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-medium text-white/70">
+          <span className="mb-1.5 block text-xs font-medium text-brand-black/70">
             Contact number *
           </span>
 
@@ -100,7 +100,7 @@ export function EnquiryForm({
       {/* Service selection */}
 
       <label className="block">
-        <span className="mb-2 block text-xs font-medium text-white/70">
+        <span className="mb-1.5 block text-xs font-medium text-brand-black/70">
           What are you interested in? *
         </span>
 
@@ -133,7 +133,7 @@ export function EnquiryForm({
       {/* Requirements */}
 
       <label className="block">
-        <span className="mb-2 block text-xs font-medium text-white/70">
+        <span className="mb-1.5 block text-xs font-medium text-brand-black/70">
           Tell us about your requirements
         </span>
 
@@ -157,7 +157,9 @@ export function EnquiryForm({
           rounded-button bg-brand-gold
           px-5 py-3 text-sm font-semibold
           text-primary transition-colors
-          hover:bg-white
+          hover:bg-primary/90 hover:text-brand-gold
+          focus:outline-none focus:ring-2 focus:ring-brand-gold/50
+          sm:gap-4 sm:px-6 sm:py-3.5 sm:text-base
         "
       >
         <span className="flex items-center gap-3">
@@ -175,7 +177,7 @@ export function EnquiryForm({
         />
       </button>
 
-      <p className="text-xs leading-relaxed text-white/50">
+      <p className="text-xs leading-relaxed text-brand-black/50">
         Your enquiry will open in WhatsApp as a prefilled
         message. You can review it before sending.
       </p>
