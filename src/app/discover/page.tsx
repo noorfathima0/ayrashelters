@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { DiscoverHero } from "@/components/sections/discover/discover-hero";
 import { OurStory } from "@/components/sections/discover/our-story";
 import { OurPhilosophy } from "@/components/sections/discover/our-philosophy";
-import { CoreValues } from "@/components/sections/discover/core-values";
 import { BehindTheBlueprint } from "@/components/sections/discover/behind-the-blueprint";
 import { DiscoverCTA } from "@/components/sections/discover/discover-cta";
 
@@ -37,8 +36,6 @@ export default function DiscoverPage() {
       <OurStory/>
 
       <OurPhilosophy />
-
-      <CoreValues />
 
       <BehindTheBlueprint />
 

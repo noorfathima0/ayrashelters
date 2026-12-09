@@ -1,4 +1,3 @@
-
 import type { ServiceSlug } from "@/data/services";
 
 interface ServiceBlueprintProps {
@@ -268,14 +267,15 @@ export function ServiceBlueprint({
 }: ServiceBlueprintProps) {
   return (
     <svg
-      viewBox="0 0 600 440"
+      // ✅ Changed viewBox height from 440 to 320 to heavily crop top/bottom dead space
+      viewBox="0 0 600 320"
       fill="none"
       aria-hidden="true"
       focusable="false"
       className="h-auto w-full"
     >
       {/* Reference grid */}
-
+      {/* ✅ Adjusted height of vertical lines to match the new 320 viewBox */}
       <g
         stroke="currentColor"
         strokeWidth="0.5"
@@ -284,11 +284,11 @@ export function ServiceBlueprint({
         {Array.from({ length: 21 }, (_, i) => (
           <path
             key={`vertical-${i}`}
-            d={`M${i * 30} 0 V440`}
+            d={`M${i * 30} 0 V320`}
           />
         ))}
 
-        {Array.from({ length: 16 }, (_, i) => (
+        {Array.from({ length: 12 }, (_, i) => (
           <path
             key={`horizontal-${i}`}
             d={`M0 ${i * 30} H600`}
@@ -297,7 +297,7 @@ export function ServiceBlueprint({
       </g>
 
       {/* Technical reference frame */}
-
+      {/* ✅ Adjusted frame to fit nicely inside 320px height */}
       <g
         stroke="currentColor"
         strokeWidth="1"
@@ -305,26 +305,27 @@ export function ServiceBlueprint({
       >
         <rect
           x="25"
-          y="25"
+          y="15"
           width="550"
-          height="390"
+          height="290"
           strokeDasharray="4 8"
         />
 
-        <path d="M15 25 H35 M25 15 V35" />
-        <path d="M565 25 H585 M575 15 V35" />
-        <path d="M15 415 H35 M25 405 V425" />
-        <path d="M565 415 H585 M575 405 V425" />
+        <path d="M15 15 H35 M25 5 V25" />
+        <path d="M565 15 H585 M575 5 V25" />
+        <path d="M15 305 H35 M25 295 V315" />
+        <path d="M565 305 H585 M575 295 V315" />
       </g>
 
       {/* Service-specific illustration */}
-
+      {/* ✅ Shifts the drawing up by 40px so it remains perfectly centered */}
       <g
         className="blueprint-drawing"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        transform="translate(0, -40)"
       >
         <BlueprintDrawing slug={slug} />
       </g>

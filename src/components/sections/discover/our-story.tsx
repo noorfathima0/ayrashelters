@@ -35,11 +35,11 @@ export function OurStory() {
 
           {/* Architectural image */}
 
-          <div className="relative pb-12 pr-5 md:pr-10">
+          <div className="relative pb-10 pr-5 md:pr-10">
 
-            <div className="relative aspect-4/5 overflow-hidden rounded-card bg-#E7E3DC">
+            <div className="relative aspect-4/4 overflow-hidden rounded-card bg-#E7E3DC">
               <Image
-                src="/images/discover/our-story.png"
+                src="/images/discover/our-story.webp"
                 alt="Architectural structure and construction details"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -100,14 +100,6 @@ export function OurStory() {
                 and real estate expertise, with
                 quality and systematic execution
                 at the centre of what we do.
-              </p>
-
-              <p>
-                From developing new spaces to
-                transforming existing properties,
-                we focus on understanding each
-                requirement and delivering
-                thoughtful solutions.
               </p>
 
             </div>

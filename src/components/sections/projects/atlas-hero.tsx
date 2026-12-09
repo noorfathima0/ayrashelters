@@ -8,15 +8,9 @@ import {
 
 import {
   ArrowDown,
-  ArrowUpRight,
-  MapPin,
   Pause,
   Play,
 } from "lucide-react";
-
-import { Container } from "@/components/ui/container";
-import { ProjectStatus } from "@/components/projects/project-status";
-import { featuredProjects } from "@/data/projects";
 
 import type { Project } from "@/types/project";
 
@@ -84,34 +78,12 @@ export function AtlasHero({
     }
   }
 
-  function exploreProject(project: Project) {
-    if (onProjectSelect) {
-      onProjectSelect(project);
-      return;
-    }
-
-    document
-      .getElementById("project-explorer")
-      ?.scrollIntoView({
-        behavior: window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches
-          ? "instant"
-          : "smooth",
-      });
-  }
-
   return (
-    // Added pt-20 md:pt-24 to push everything down below your fixed navbar
-    <section className="bg-background pt-20 md:pt-23">
-
-      {/* ===================================
-          CINEMATIC VIDEO CANVAS
-      =================================== */}
-
-      {/* Changed to min-h-[calc(100svh-80px)] to fill the rest of the screen */}
-      <div className="relative isolate flex min-h-[calc(100svh-80px)] flex-col overflow-hidden bg-[#171A19] text-white md:min-h-[calc(100svh-96px)]">
-
+    <section className="bg-background">
+      
+      {/* ✅ Changed to min-h-svh to fill the entire viewport height */}
+      <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[#171A19] text-white">
+        
         {/* Background fallback */}
         <div
           aria-hidden="true"
@@ -148,18 +120,17 @@ export function AtlasHero({
           className="absolute inset-0 -z-10 bg-black/30"
         />
 
-        {/* Added a top gradient fade so the white navbar blends beautifully into the dark video */}
+        {/* Top/Bottom Gradient for Navbar contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/10 to-black/65"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-black/80 via-black/20 to-black/80"
         />
 
-        {/* ===================================
-            CENTRAL EDITORIAL CONTENT
-        =================================== */}
-
-        <div className="flex flex-1 items-center justify-center px-6 py-12 text-center md:py-16">
+        {/* Central Editorial Content */}
+        {/* Added extra top padding so it naturally sits below the fixed navbar */}
+        <div className="flex flex-1 items-center justify-center px-6 pt-28 pb-16 text-center md:pt-32 md:pb-20">
           <div className="mx-auto max-w-6xl">
+            
             {/* Eyebrow */}
             <div className="atlas-cinematic-eyebrow mb-5 flex items-center justify-center gap-4">
               <span className="h-px w-8 bg-brand-gold md:w-14" />
@@ -170,7 +141,7 @@ export function AtlasHero({
             </div>
 
             {/* Main heading */}
-            <h1 className="font-heading text-[clamp(2.2rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.055em]">
+            <h1 className="font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.055em]">
               <span className="block overflow-hidden">
                 <span className="atlas-cinematic-line block">
                   Beyond landscapes.
@@ -185,14 +156,14 @@ export function AtlasHero({
             </h1>
 
             {/* Supporting description */}
-            <p className="atlas-cinematic-description mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/85 md:mt-5 md:text-lg">
+            <p className="atlas-cinematic-description mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/85 md:mt-6 md:text-lg">
               Discover places, developments and
               opportunities that shape the way we
               imagine tomorrow.
             </p>
 
             {/* Explore CTA */}
-            <div className="atlas-cinematic-action mt-6 flex justify-center">
+            <div className="atlas-cinematic-action mt-8 flex justify-center">
               <a
                 href="#project-explorer"
                 className="group inline-flex items-center gap-4 rounded-full border border-white/50 bg-black/10 px-6 py-3.5 text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-primary"
@@ -204,13 +175,11 @@ export function AtlasHero({
                 />
               </a>
             </div>
+            
           </div>
         </div>
 
-        {/* ===================================
-            CINEMATIC FOOTER
-        =================================== */}
-
+        {/* Cinematic Footer */}
         <div className="flex items-end justify-between gap-4 px-6 pb-6 md:px-12 md:pb-8 lg:px-16">
           <div>
             <p className="font-mono text-[10px] tracking-[0.2em] text-white/70">
@@ -243,8 +212,6 @@ export function AtlasHero({
         </div>
 
       </div>
-
-
     </section>
   );
 }

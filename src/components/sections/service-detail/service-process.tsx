@@ -55,11 +55,11 @@ export function ServiceProcess({
   return (
     <Section
       id="service-process"
-      className="relative isolate overflow-hidden scroll-mt-28 bg-#E7E3DC"
+      className="relative isolate overflow-hidden scroll-mt-28 bg-#E7E3DC py-10! md:py-14!"
     >
       <Container>
         {/* Section identification */}
-        <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
+        <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
           <div className="flex items-center gap-3">
             <span className="size-2 shrink-0 bg-accent-dark" />
             <span className="text-eyebrow text-accent-dark">
@@ -67,13 +67,13 @@ export function ServiceProcess({
             </span>
           </div>
           <span className="shrink-0 text-[10px] tracking-widest text-secondary sm:text-xs">
-            04 / PROCESS
+            03 / PROCESS
           </span>
         </div>
 
         {/* Section introduction - reduced py */}
-        <div className="grid gap-6 py-8 md:py-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <h2 className="max-w-4xl font-heading text-[clamp(2.25rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-primary">
+        <div className="grid gap-4 py-5 md:py-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <h2 className="max-w-4xl font-heading text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-primary">
             From the first conversation
             <span className="block text-accent-dark">
               to the next milestone.
@@ -87,7 +87,7 @@ export function ServiceProcess({
         </div>
 
         {/* Process journal */}
-        <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+        <div className="grid items-start gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           
           {/* Left — Active stage visual */}
           <div className="relative isolate overflow-hidden rounded-card border border-border bg-background">
@@ -103,7 +103,7 @@ export function ServiceProcess({
             />
 
             {/* Panel header - tightened */}
-            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 md:px-6">
+            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 md:px-6">
               <div className="flex items-center gap-3">
                 <Crosshair size={18} strokeWidth={1} aria-hidden="true" className="text-accent-dark" />
                 <span className="text-[10px] uppercase tracking-[0.2em] text-accent-dark">
@@ -118,7 +118,7 @@ export function ServiceProcess({
             {/* Oversized active stage - drastically reduced height */}
             <div
               key={activeStage.id}
-              className="process-stage-enter px-5 py-6 text-center md:px-6 md:py-8"
+              className="process-stage-enter px-5 py-8 text-center md:px-6 md:py-20"
             >
               <p className="text-[10px] uppercase tracking-[0.25em] text-secondary">
                 Current Stage
@@ -130,7 +130,7 @@ export function ServiceProcess({
                 <span aria-hidden="true" className="absolute inset-y-0 left-1/2 -z-10 w-px bg-border" />
 
                 <span
-                  className="block font-heading text-[clamp(6rem,10vw,10rem)] font-semibold leading-none tracking-[-0.09em] text-transparent"
+                  className="block font-heading text-[clamp(3.5rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.09em] text-transparent"
                   style={{ WebkitTextStroke: "1.5px #A1845C" }}
                 >
                   {activeStage.id}
@@ -147,7 +147,7 @@ export function ServiceProcess({
             </div>
 
             {/* Progress visualization */}
-            <div className="px-5 pb-5 md:px-6 md:pb-6">
+            <div className="px-5 pb-4 md:px-6 md:pb-4">
               <div
                 role="progressbar"
                 aria-label="Selected process stage"
@@ -198,7 +198,7 @@ export function ServiceProcess({
                 onClick={previousStage}
                 disabled={activeIndex === 0}
                 className="
-                  group flex min-h-12 cursor-pointer items-center justify-center gap-2
+                  group flex min-h-10 cursor-pointer items-center justify-center gap-2
                   border-r border-border text-xs font-medium text-primary
                   transition-colors hover:bg-primary hover:text-white
                   disabled:cursor-not-allowed disabled:opacity-30
@@ -214,7 +214,7 @@ export function ServiceProcess({
                 onClick={nextStage}
                 disabled={activeIndex === stages.length - 1}
                 className="
-                  group flex min-h-12 cursor-pointer items-center justify-center gap-2
+                  group flex min-h-10 cursor-pointer items-center justify-center gap-2
                   text-xs font-medium text-primary transition-colors
                   hover:bg-primary hover:text-white
                   disabled:cursor-not-allowed disabled:opacity-30
@@ -229,7 +229,7 @@ export function ServiceProcess({
 
           {/* Right — Expandable process stages */}
           <div>
-            <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
+            <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
               <p className="text-eyebrow text-accent-dark">
                 The Journey
               </p>
@@ -250,7 +250,7 @@ export function ServiceProcess({
                       onClick={() => setActiveIndex(index)}
                       aria-expanded={isActive}
                       aria-controls={`process-stage-${stage.id}`}
-                      className="group flex w-full cursor-pointer items-center gap-3 py-4 text-left md:gap-5 md:py-5"
+                      className="group flex w-full cursor-pointer items-center gap-3 py-3 text-left md:gap-4 md:py-3"
                     >
                       <span
                         className={`
@@ -269,7 +269,7 @@ export function ServiceProcess({
                       <span
                         className={`
                           flex-1 font-heading text-base font-medium leading-tight tracking-tight
-                          transition-colors md:text-xl
+                          transition-colors md:text-lg
                           ${isActive ? "text-accent-dark" : "text-primary"}
                         `}
                       >
@@ -303,15 +303,15 @@ export function ServiceProcess({
                     hidden={!isActive}
                   >
                     {isActive && (
-                      <div className="process-stage-enter pb-5 pl-0 sm:pl-13 md:pl-15">
+                      <div className="process-stage-enter pb-4 pl-0 sm:pl-13 md:pl-15">
                         <p className="text-sm leading-relaxed text-secondary">
                           {stage.description}
                         </p>
-                        <div className="mt-4">
+                        <div className="mt-3">
                           <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-accent-dark">
                             Stage Focus
                           </p>
-                          <ul className="space-y-2">
+                          <ul className="space-y-1.5">
                             {stage.activities.map((activity) => (
                               <li key={activity} className="flex items-start gap-2.5 text-xs text-primary md:text-sm">
                                 <Check size={14} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-dark" />
@@ -330,7 +330,7 @@ export function ServiceProcess({
         </div>
 
         {/* Closing navigation - tightened */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-border py-5 md:mt-10">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
           <div className="flex items-center gap-3">
             <span className="size-1.5 bg-accent-dark" />
             <p className="text-[10px] uppercase tracking-[0.2em] text-secondary">

@@ -11,9 +11,7 @@ import { serviceDetails } from "@/data/service-details";
 
 import { ServiceHero } from "@/components/sections/service-detail/service-hero";
 import { ServiceOverview } from "@/components/sections/service-detail/service-overview";
-import { ServiceScope } from "@/components/sections/service-detail/service-scope";
 import { ServiceProcess } from "@/components/sections/service-detail/service-process";
-import { ServiceBenefits } from "@/components/sections/service-detail/service-benefits";
 import { ServiceCTA } from "@/components/sections/service-detail/service-cta";
 
 interface ServicePageProps {
@@ -98,20 +96,11 @@ export default async function ServicePage({
       service={service}
       />
 
-      <ServiceScope
-      key={`scope-${service.slug}`}
-      service={service}
-    />
-
       <ServiceProcess
       key={`process-${service.slug}`}
       service={service}
     />
-
-      <ServiceBenefits
-        service={service}
-      />
-
+    
       <ServiceCTA
         service={service}
       />

@@ -5,7 +5,6 @@ import { ExpertiseHero } from "@/components/sections/expertise/expertise-hero";
 import { ExpertiseDirectory } from "@/components/sections/expertise/expertise-directory";
 import { ConnectedExpertise } from "@/components/sections/expertise/connected-expertise";
 import { FindYourSolution } from "@/components/sections/expertise/find-your-solution";
-import { ExpertiseCTA } from "@/components/sections/expertise/expertise-cta";
 
 export const metadata: Metadata = {
   title: "Our Expertise | Ayra Shelters",
@@ -41,8 +40,6 @@ export default function ExpertisePage() {
       <ConnectedExpertise />
 
       <FindYourSolution />
-
-      <ExpertiseCTA />
 
     </main>
   );

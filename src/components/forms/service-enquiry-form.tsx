@@ -84,7 +84,7 @@ export function ServiceEnquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-3">
       
       {/* Capability selection */}
       <fieldset>
@@ -150,8 +150,8 @@ export function ServiceEnquiryForm({
           }}
           placeholder="Enter your name"
           className="
-            min-h-10 w-full rounded-button border border-white/15
-            bg-white/5 px-3 py-2 text-sm text-white outline-none
+            min-h-9 w-full rounded-button border border-white/15
+            bg-white/5 px-3 py-1.5 text-sm text-white outline-none
             transition-colors placeholder:text-white/35 focus:border-brand-gold
           "
         />
@@ -177,7 +177,7 @@ export function ServiceEnquiryForm({
           onChange={(event) => setMessage(event.target.value)}
           placeholder={content.placeholder}
           className="
-            min-h-80px w-full resize-y rounded-button border border-white/15
+            min-h-60px w-full resize-y rounded-button border border-white/15
             bg-white/5 px-3 py-2 text-sm leading-relaxed text-white outline-none
             transition-colors placeholder:text-white/35 focus:border-brand-gold
           "

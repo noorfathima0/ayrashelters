@@ -45,7 +45,7 @@
 }
 
 .our-method-page > section.section-spacing {
-  padding-block: clamp(3.5rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 3vw, 3rem);
 }
 
 .contact-page > section.section-spacing {

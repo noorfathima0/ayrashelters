@@ -1,6 +1,5 @@
 import {
   Crosshair,
-  ArrowUpRight,
 } from "lucide-react";
 
 import { Section } from "@/components/ui/section";
@@ -55,11 +54,12 @@ export function QualityStandard() {
   return (
     <Section
       id="quality-standard"
-      className="scroll-mt-24 bg-#E7E3DC"
+      // ✅ Fixed invalid background class & reduced default section padding
+      className="scroll-mt-20 bg-[#E7E3DC] py-10 md:py-14"
     >
       <Container>
         {/* Section identification */}
-        <div className="flex items-center justify-between gap-4 border-y border-primary/15 py-4">
+        <div className="flex items-center justify-between gap-3 border-y border-primary/15 py-3 sm:py-4">
           <div className="flex items-center gap-3">
             <span className="size-2 shrink-0 bg-accent-dark" />
             <span className="text-eyebrow text-accent-dark">
@@ -71,36 +71,34 @@ export function QualityStandard() {
           </span>
         </div>
 
-        {/* Editorial headline - kept large as requested */}
-        <div className="grid items-end gap-8 py-10 md:py-14 lg:grid-cols-[1.3fr_0.7fr]">
+        {/* Editorial headline */}
+        <div className="grid items-end gap-6 py-8 md:gap-8 md:py-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
           <div>
-            <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-accent-dark">
+            <p className="mb-3 text-[10px] uppercase tracking-[0.25em] text-accent-dark sm:mb-4">
               The principle behind the process
             </p>
-            <h2 className="font-heading text-[clamp(2.8rem,6vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-primary">
+            {/* ✅ Massively reduced clamp max from 6.5rem to 4.5rem */}
+            <h2 className="font-heading text-[clamp(2.25rem,4.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-primary text-balance">
               Quality is not
               <span className="block">
                 an afterthought.
               </span>
-              <span className="mt-2 block text-accent-dark">
-                It is part of
-              </span>
-              <span className="block text-accent-dark">
-                the process.
+              <span className="mt-1 block text-accent-dark sm:mt-2">
+                It is part of the process.
               </span>
             </h2>
           </div>
 
           <div className="max-w-sm lg:justify-self-end">
-            <div className="mb-5 flex items-center gap-4">
-              <div className="flex size-10 items-center justify-center rounded-full border border-primary/20">
-                <Crosshair size={20} strokeWidth={1.1} aria-hidden="true" className="text-accent-dark" />
+            <div className="mb-4 flex items-center gap-3 sm:gap-4">
+              <div className="flex size-9 items-center justify-center rounded-full border border-primary/20 sm:size-10">
+                <Crosshair size={18} strokeWidth={1.1} aria-hidden="true" className="text-accent-dark" />
               </div>
-              <span className="font-mono text-xs tracking-widest text-accent-dark">
+              <span className="font-mono text-[10px] tracking-widest text-accent-dark sm:text-xs">
                 AYRA / QUALITY
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-secondary md:text-base">
+            <p className="text-sm leading-relaxed text-secondary sm:text-[15px]">
               Quality begins with the way we think,
               the decisions we consider and the
               attention we bring to each stage
@@ -109,22 +107,22 @@ export function QualityStandard() {
           </div>
         </div>
 
-        {/* Quality ledger - Compressed sizing */}
+        {/* Quality ledger */}
         <div className="border-t border-primary/25">
           
-          {/* Desktop ledger header - reduced py */}
-          <div className="hidden grid-cols-[0.35fr_1.1fr_1.4fr_0.65fr] gap-6 border-b border-primary/20 py-4 text-[10px] uppercase tracking-[0.2em] text-secondary lg:grid">
+          {/* Desktop ledger header */}
+          <div className="hidden grid-cols-[0.35fr_1.1fr_1.4fr_0.65fr] gap-6 border-b border-primary/20 py-3 text-[10px] uppercase tracking-[0.2em] text-secondary lg:grid">
             <span>Reference</span>
             <span>Quality Principle</span>
             <span>Our Approach</span>
             <span className="text-right">Focus Area</span>
           </div>
 
-          {/* Quality rows - reduced py and smaller typography */}
+          {/* Quality rows - ✅ Tightened padding and font sizes */}
           {qualityStandards.map((standard) => (
             <article
               key={standard.id}
-              className="group grid min-w-0 gap-3 border-b border-primary/15 py-5 transition-colors duration-300 hover:bg-white/35 md:py-6 lg:grid-cols-[0.35fr_1.1fr_1.4fr_0.65fr] lg:items-center lg:gap-6"
+              className="group grid min-w-0 gap-2 border-b border-primary/15 py-4 transition-colors duration-300 hover:bg-white/35 sm:gap-3 lg:grid-cols-[0.35fr_1.1fr_1.4fr_0.65fr] lg:items-center lg:gap-6"
             >
               {/* Reference */}
               <div className="flex items-center justify-between gap-4 lg:block">
@@ -137,12 +135,12 @@ export function QualityStandard() {
               </div>
 
               {/* Principle */}
-              <h3 className="font-heading text-xl font-medium leading-tight tracking-tight text-primary transition-colors group-hover:text-accent-dark md:text-2xl">
+              <h3 className="font-heading text-lg font-medium leading-tight tracking-tight text-primary transition-colors group-hover:text-accent-dark sm:text-xl lg:text-2xl">
                 {standard.title}
               </h3>
 
               {/* Approach */}
-              <p className="max-w-xl text-sm leading-relaxed text-secondary">
+              <p className="max-w-xl text-[13px] leading-relaxed text-secondary sm:text-sm">
                 {standard.description}
               </p>
 
@@ -151,26 +149,21 @@ export function QualityStandard() {
                 <span className="text-xs text-secondary">
                   {standard.category}
                 </span>
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.3}
-                  aria-hidden="true"
-                  className="shrink-0 text-accent-dark transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                />
+                
               </div>
             </article>
           ))}
         </div>
 
-        {/* Closing editorial statement - tightened */}
-        <div className="mt-8 flex flex-col justify-between gap-4 border border-primary/15 p-5 md:flex-row md:items-center md:p-6">
-          <div className="flex items-center gap-4">
+        {/* Closing editorial statement */}
+        <div className="mt-6 flex flex-col justify-between gap-3 border border-primary/15 p-4 sm:mt-8 md:flex-row md:items-center md:p-5">
+          <div className="flex items-center gap-3 sm:gap-4">
             <span className="size-2 shrink-0 bg-accent-dark" />
             <span className="text-[10px] uppercase tracking-[0.2em] text-accent-dark">
               A continuous consideration
             </span>
           </div>
-          <p className="font-heading text-lg font-medium tracking-tight text-primary md:text-xl">
+          <p className="font-heading text-base font-medium tracking-tight text-primary sm:text-lg md:text-xl">
             Quality is a consideration at every stage.
           </p>
         </div>

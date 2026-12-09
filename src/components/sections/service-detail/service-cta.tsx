@@ -32,7 +32,8 @@ export function ServiceCTA({
     <Section
       id="service-enquiry"
       dark
-      className="relative isolate overflow-hidden scroll-mt-28"
+      // ✅ Override default section padding and fix scroll margin
+      className="relative isolate overflow-hidden scroll-mt-20 py-10 md:py-14"
     >
       {/* Architectural grid */}
       <div
@@ -40,7 +41,7 @@ export function ServiceCTA({
         className="
           pointer-events-none absolute inset-0 -z-10 opacity-[0.035]
           bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)]
-          bg-size-[80px_80px]
+          bg-[length:80px_80px]
         "
       />
 
@@ -49,13 +50,13 @@ export function ServiceCTA({
         aria-hidden="true"
         className="
           pointer-events-none absolute -left-40 bottom-0 -z-10
-          size-125 rounded-full bg-brand-gold/[0.07] blur-[150px]
+          size-100 rounded-full bg-brand-gold/[0.07] blur-[120px]
         "
       />
 
       <Container>
         {/* Section identification */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-4">
+        <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-3 sm:pb-4">
           <div className="flex items-center gap-3">
             <span className="size-2 shrink-0 bg-brand-gold" />
             <span className="text-eyebrow text-brand-gold">
@@ -63,74 +64,74 @@ export function ServiceCTA({
             </span>
           </div>
           <span className="shrink-0 text-[10px] tracking-widest text-white/50 sm:text-xs">
-            06 / CONNECT
+            04 / CONNECT
           </span>
         </div>
 
-        {/* Main composition - reduced py */}
-        <div className="grid gap-8 py-8 md:py-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-12">
+        {/* Main composition */}
+        <div className="grid gap-6 py-6 md:gap-8 md:py-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-10">
           
           {/* Left — Personalized service statement */}
           <div className="relative min-w-0">
             {/* Service reference */}
-            <div className="mb-6 flex items-center gap-4">
-              <Crosshair size={17} strokeWidth={1} aria-hidden="true" className="text-brand-gold" />
+            <div className="mb-4 flex items-center gap-3 sm:mb-5 sm:gap-4">
+              <Crosshair size={16} strokeWidth={1} aria-hidden="true" className="shrink-0 text-brand-gold" />
               <span className="text-[10px] uppercase tracking-[0.2em] text-brand-gold">
                 Service {service.id} / {service.title}
               </span>
             </div>
 
-            {/* Main heading - kept large */}
-            <h2 className="font-heading text-[clamp(2.8rem,5vw,5.5rem)] font-semibold leading-[1.05] tracking-[-0.055em] text-white">
+            {/* ✅ Reduced heading clamp max from 5.5rem to 3.75rem */}
+            <h2 className="font-heading text-[clamp(2rem,3.5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-white text-balance">
               <span className="block">{content.headline}</span>
-              <span className="mt-2 block text-brand-gold">
+              <span className="mt-1 block text-brand-gold sm:mt-2">
                 {content.accent}
               </span>
             </h2>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/60 md:text-lg">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60 sm:mt-4 sm:text-[15px]">
               {content.description}
             </p>
 
             {/* Direct contact options - reduced margins and heights */}
-            <div className="mt-8 max-w-md border-t border-white/15">
+            <div className="mt-5 max-w-md border-t border-white/15 sm:mt-6">
               {/* Telephone */}
               <a
                 href="tel:+917892822219"
-                className="group flex items-center gap-4 border-b border-white/15 py-4"
+                className="group flex items-center gap-3 border-b border-white/15 py-3 sm:gap-4 sm:py-3.5"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-brand-gold transition-colors group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-primary">
-                  <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-brand-gold transition-colors group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-primary sm:size-10">
+                  <Phone size={16} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] uppercase tracking-widest text-white/45">Speak With Us</p>
-                  <p className="mt-1 font-heading text-base font-medium text-white transition-colors group-hover:text-brand-gold">
+                  <p className="text-[9px] uppercase tracking-widest text-white/45 sm:text-[10px]">Speak With Us</p>
+                  <p className="mt-0.5 font-heading text-sm font-medium text-white transition-colors group-hover:text-brand-gold sm:mt-1 sm:text-base">
                     +91 78928 22219
                   </p>
                 </div>
-                <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-brand-gold" />
+                <ArrowUpRight size={17} aria-hidden="true" className="shrink-0 text-brand-gold" />
               </a>
 
               {/* Email */}
               <a
                 href="mailto:info@ayrashelters.com"
-                className="group flex items-center gap-4 border-b border-white/15 py-4"
+                className="group flex items-center gap-3 border-b border-white/15 py-3 sm:gap-4 sm:py-3.5"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-brand-gold transition-colors group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-primary">
-                  <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-brand-gold transition-colors group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-primary sm:size-10">
+                  <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] uppercase tracking-widest text-white/45">Write To Us</p>
-                  <p className="mt-1 break-all font-heading text-sm font-medium text-white transition-colors group-hover:text-brand-gold md:text-base">
+                  <p className="text-[9px] uppercase tracking-widest text-white/45 sm:text-[10px]">Write To Us</p>
+                  <p className="mt-0.5 break-all font-heading text-sm font-medium text-white transition-colors group-hover:text-brand-gold sm:mt-1">
                     info@ayrashelters.com
                   </p>
                 </div>
-                <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-brand-gold" />
+                <ArrowUpRight size={17} aria-hidden="true" className="shrink-0 text-brand-gold" />
               </a>
             </div>
 
-            {/* Closing statement - tightened */}
-            <div className="mt-6 flex items-center gap-3">
+            {/* Closing statement */}
+            <div className="mt-5 flex items-center gap-3 sm:mt-6">
               <span className="h-px w-6 bg-brand-gold" />
               <p className="text-xs font-medium text-brand-gold">
                 Every ambition deserves a starting point.
@@ -143,46 +144,46 @@ export function ServiceCTA({
             {/* Offset architectural frame */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 -right-3 h-[96%] w-[96%] border border-brand-gold/20"
+              className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-[96%] w-[96%] border border-brand-gold/20 sm:-bottom-3 sm:-right-3"
             />
 
             <div className="relative overflow-hidden rounded-card border border-white/15 bg-white/[0.035]">
               
-              {/* Form panel heading - reduced padding */}
-              <div className="border-b border-white/15 px-5 py-4 md:px-6 md:py-5">
-                <div className="mb-2 flex items-center justify-between gap-4">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold">
+              {/* Form panel heading */}
+              <div className="border-b border-white/15 px-4 py-3 sm:px-5 sm:py-4">
+                <div className="mb-1.5 flex items-center justify-between gap-3">
+                  <p className="text-[9px] uppercase tracking-[0.2em] text-brand-gold sm:text-[10px]">
                     Personalized Enquiry
                   </p>
-                  <span className="font-mono text-[10px] text-white/40">
+                  <span className="shrink-0 font-mono text-[9px] text-white/40 sm:text-[10px]">
                     REF. {service.id}
                   </span>
                 </div>
-                <h3 className="font-heading text-xl font-medium tracking-tight text-white md:text-2xl">
+                <h3 className="font-heading text-lg font-medium tracking-tight text-white sm:text-xl">
                   Start your conversation.
                 </h3>
-                <p className="mt-1 text-xs text-white/50">
+                <p className="mt-1 text-[11px] text-white/50 sm:text-xs">
                   Tell us a little about what you have in mind.
                 </p>
               </div>
 
-              {/* Service-specific form - reduced padding */}
-              <div className="p-4 md:p-5">
+              {/* Service-specific form */}
+              <div className="p-3.5 sm:p-4 md:p-5">
                 <ServiceEnquiryForm key={service.slug} service={service} />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Closing brand strip - tightened */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/15 py-4">
+        {/* Closing brand strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3.5 sm:gap-4 sm:py-4">
           <div className="flex items-center gap-3">
-            <span className="size-2 bg-brand-gold" />
-            <span className="font-heading text-xs font-medium tracking-widest text-white md:text-sm">
+            <span className="size-1.5 bg-brand-gold sm:size-2" />
+            <span className="font-heading text-[11px] font-medium tracking-widest text-white sm:text-xs">
               AYRA SHELTERS
             </span>
           </div>
-          <p className="font-heading text-xs font-medium text-brand-gold md:text-sm">
+          <p className="font-heading text-[11px] font-medium text-brand-gold sm:text-xs">
             Building Beyond Boundaries.
           </p>
         </div>
